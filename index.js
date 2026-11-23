@@ -619,4 +619,24 @@ greetPontUser("Edwin", (msg) => {
   console.log(msg)
 })
 
+
 //revising callbacks with timers
+
+console.log("First")
+
+setTimeout(() => {
+  console.log("Printing that after 2 seconds later")
+},2000)
+
+console.log("Third - prints before the second because of the timer")
+
+setTimeout(()=>{
+  console.log("Fifth- But comes after 1 second probably gonna be the third")//Just me trying out things to understand better
+},1000) //Now fully understand the basis to asynchronous programming/non-blocking execution
+//allows to continue working while waiting for timed executions application(timers, network requests and file operations)
+
+//.map revisit
+const saCities = ["pretoria","Capetown", "Jozi", "Wit"] 
+console.log(saCities)
+const saCitiesCaps = saCities.map(saCities => saCities.toUpperCase())//Had forgotten to put the ()after the toUpperCase method got a wierd answer but figured it out 
+console.log(saCitiesCaps)
