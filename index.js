@@ -640,3 +640,11 @@ const saCities = ["pretoria","Capetown", "Jozi", "Wit"]
 console.log(saCities)
 const saCitiesCaps = saCities.map(saCities => saCities.toUpperCase())//Had forgotten to put the ()after the toUpperCase method got a wierd answer but figured it out 
 console.log(saCitiesCaps)
+
+const engineers = [
+  {name:"Edwin", age:27},
+  {name:"Mady", age:24}
+]
+function processEngineers(engineers, callback){
+    return engineers.map(callback)
+}
