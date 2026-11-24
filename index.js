@@ -648,3 +648,6 @@ const engineers = [
 function processEngineers(engineers, callback){
     return engineers.map(callback)
 }
+
+const engineerNames = processEngineers(engineers, engineers => engineers.name)
+console.log(engineerNames)
