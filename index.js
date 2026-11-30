@@ -509,13 +509,22 @@ const secondCbUsers = [
 const SecondUserDetails = secondProcessUsers(secondCbUsers, secondCbUser=>({Name: secondCbUser.cbName, Age: secondCbUser.cbAge}))
 console.log(SecondUserDetails)
 
-
+console.log ("###########Start of day5.js Exercise###########################")
 ////Day 5 Exercise — new file: day5.js
 ////No notes. No looking back. Run with node day5.js
 
   ///Part A — closures
 //1.Write a function makeGreeter that takes a greeting parameter and returns a new function that takes a name and returns the full greeting. So makeGreeter("Hello")("Edwin") returns "Hello, Edwin". Create two greeters — one for "Hello" and one for "Hey" — and test both.
+function makeGreeter(greeting, name){
+  return function(){
+    console.log(`${greeting} ${name}`)
+  }
+}
+sayHello = makeGreeter("Hello", "Edwin")
+sayHey = makeGreeter("Hey", "Mady")
 
+console.log(sayHello())
+console.log(sayHey())
 
 //2.Write a function makeCounter that returns an object with two methods:increment (adds 1) and getCount (returns current count). Both should share the same closed-over count variable. Test that calling increment multiple times actually changes what getCount returns.
 
@@ -641,6 +650,7 @@ console.log(saCities)
 const saCitiesCaps = saCities.map(saCities => saCities.toUpperCase())//Had forgotten to put the ()after the toUpperCase method got a wierd answer but figured it out 
 console.log(saCitiesCaps)
 
+//Passing callbacks to your own functions(revisiting)
 const engineers = [
   {name:"Edwin", age:27},
   {name:"Mady", age:24}
@@ -653,3 +663,27 @@ console.log(engineerNames)
 
 const engineerAges = processEngineers(engineers, engineer => engineer.age)
 console.log(engineerAges)
+
+//Trying to understand the concept of Combining closures and callbacks using different examples
+function greetCustomer(name){
+  return function(){
+    console.log(`Hello, ${name}! 👋🏽`)
+  }
+}
+const greetEdwin = greetCustomer("Edwin")
+const greetMady = greetCustomer("Mady")
+const greetNjeri = greetCustomer("Njeri")
+greetEdwin()
+greetMady()
+greetNjeri()
+
+//Cart example
+function createCart(){
+  let total = 0
+  return function(price){
+      total=total+price
+    console.log(`Your total is: ${total}`)
+  }
+}
+const edwinsCart = createCart(20)
+edwinsCart()
