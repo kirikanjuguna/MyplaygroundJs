@@ -515,18 +515,30 @@ console.log ("###########Start of day5.js Exercise###########################")
 
   ///Part A — closures
 //1.Write a function makeGreeter that takes a greeting parameter and returns a new function that takes a name and returns the full greeting. So makeGreeter("Hello")("Edwin") returns "Hello, Edwin". Create two greeters — one for "Hello" and one for "Hey" — and test both.
-function makeGreeter(greeting, name){
-  return function(){
+function makeGreeter(greeting){
+  return function(name){
     console.log(`${greeting} ${name}`)
   }
 }
-sayHello = makeGreeter("Hello", "Edwin")
-sayHey = makeGreeter("Hey", "Mady")
+sayHello = makeGreeter("Hello")
+sayHey = makeGreeter("Hey")
 
-console.log(sayHello())
-console.log(sayHey())
+console.log(sayHello("Edwin"))
+console.log(sayHey("Mady"))
 
 //2.Write a function makeCounter that returns an object with two methods:increment (adds 1) and getCount (returns current count). Both should share the same closed-over count variable. Test that calling increment multiple times actually changes what getCount returns.
+ function makeCounter(){
+  let count = 0
+  return function (){
+    count++
+    return count
+  }
+ }
+ const testCounter = makeCounter()
+ console.log(testCounter())
+ console.log(testCounter())
+console.log(testCounter())
+console.log(testCounter.getCount())
 
   ///Part B — callbacks
 //3.Write a function applyToAll that takes an array and a callback, and returns a new array with the callback applied to each item. Test it with numbers and a doubling function. Do NOT use the built-in .map()— write the loop yourself inside applyToAll.
@@ -540,6 +552,8 @@ console.log(sayHey())
 
 ////Bonus — closure with memory
 //★ Write a function makeMultiplier that takes a factor and returns a function that multiplies any number by that factor. Create double, triple, and times10 from it. This should be 4 lines total.
+
+console.log("######## End of day 5 Exercise ###########")
 
 function Bouncer(guestAge, guestName) {
   return (guestAge >= 18) ? `Welcome to the club ${guestName}, You are of age` : `Sorry ${guestName} ,you are not of age`
@@ -678,12 +692,12 @@ greetMady()
 greetNjeri()
 
 //Cart example
-function createCart(){
+function createCart(name){
   let total = 0
   return function(price){
-      total=total+price
-    console.log(`Your total is: ${total}`)
+      total += price
+    console.log(`${name}, your total is: ${total}`)
   }
 }
-const edwinsCart = createCart(20)
-edwinsCart()
+const edwinsCart = createCart("Edwin")
+edwinsCart(20)
