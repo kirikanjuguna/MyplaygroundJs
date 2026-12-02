@@ -538,13 +538,28 @@ console.log(sayHey("Mady"))
  console.log(testCounter())
  console.log(testCounter())
 console.log(testCounter())
-console.log(testCounter.getCount())
+//console.log(testCounter.getCount())
 
   ///Part B — callbacks
 //3.Write a function applyToAll that takes an array and a callback, and returns a new array with the callback applied to each item. Test it with numbers and a doubling function. Do NOT use the built-in .map()— write the loop yourself inside applyToAll.
+const numbersToDouble = [1,2,3,4,5,6,7]
+function applyToAll(numbersToDouble, callback){
+  const newDouble = numbersToDouble.map(callback)
+}//honestly i'm unsure if i'm doing the right thing even 
+
 
 //4.Write a function runLater that takes a message and a delay in milliseconds, and logs the message after that delay using setTimeout. Call it twice with different messages and different delays. Notice the order they print.
+function runLater(){
+  setTimeout(()=> {
+    console.log("### For the exercise:this prints after a 5 seconds")
+  }, 5000)
+  setTimeout(() => {
+    console.log("### For the exercise:this prints after 6 seconds")
+  }, 6000)
+}
 
+const runLaterPrint = runLater()
+console.log(runLaterPrint)
 ///Part C — combine
 //5.Write a function filterAndTransform that takes an array, a filter callback, and a transform callback. It should first filter the array, then map the result. Test it on an array of numbers: filter for numbers over 5, then double each one.
 
