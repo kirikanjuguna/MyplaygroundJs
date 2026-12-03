@@ -510,7 +510,7 @@ const SecondUserDetails = secondProcessUsers(secondCbUsers, secondCbUser=>({Name
 console.log(SecondUserDetails)
 
 console.log ("###########Start of day5.js Exercise###########################")
-////Day 5 Exercise — new file: day5.js
+////Day 5 Exercise — new file: day5.js// the problem is i've taken too long on this to a point that i've forgotten stuff and i don't wanna refer to notes
 ////No notes. No looking back. Run with node day5.js
 
   ///Part A — closures
@@ -538,7 +538,6 @@ console.log(sayHey("Mady"))
  console.log(testCounter())
  console.log(testCounter())
 console.log(testCounter())
-//console.log(testCounter.getCount())
 
   ///Part B — callbacks
 //3.Write a function applyToAll that takes an array and a callback, and returns a new array with the callback applied to each item. Test it with numbers and a doubling function. Do NOT use the built-in .map()— write the loop yourself inside applyToAll.
@@ -560,14 +559,34 @@ function runLater(){
 
 const runLaterPrint = runLater()
 console.log(runLaterPrint)
-///Part C — combine
+///Part C — combine. //Reminder to myself a callback is a function inside a fuction 
 //5.Write a function filterAndTransform that takes an array, a filter callback, and a transform callback. It should first filter the array, then map the result. Test it on an array of numbers: filter for numbers over 5, then double each one.
+const numArray = [1, 3, 7, 2, 9, 4, 6]
+function filterAndTransform (numArray, filterCallback, transformCallback){
+function filterCallback(){
+  fillteredNumArray = numArray.filter(numArray => numArray > 4)
+}
+const filteredArray = filterCallback()
+console.log(filteredArray)
 
+function transformCallback(){
+  mappedFillteredNumArray = filteredArray.map(filteredArray => filteredArray * 2)
+}
+const mappedArray = transformCallback()
+console.log(mappedArray)
+}
+
+const newNumArray = filterAndTransform()
+console.log(newNumArray)
   /////**Task 2 is the most important. If increment and getCount truly share the same count, you've understood closures. If they don't, re-read the makeCounter example above.
 
 ////Bonus — closure with memory
 //★ Write a function makeMultiplier that takes a factor and returns a function that multiplies any number by that factor. Create double, triple, and times10 from it. This should be 4 lines total.
-
+function makeMultiplier(factor){return number => number * factor} //because it should be 4 lines
+const exerciseDouble = makeMultiplier(2)
+const exerciseTriple = makeMultiplier(3)
+const exerciseTimes10 = makeMultiplier(10)
+console.log(exerciseTimes10(2))
 console.log("######## End of day 5 Exercise ###########")
 
 function Bouncer(guestAge, guestName) {
