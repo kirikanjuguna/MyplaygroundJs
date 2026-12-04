@@ -517,7 +517,7 @@ console.log ("###########Start of day5.js Exercise###########################")
 //1.Write a function makeGreeter that takes a greeting parameter and returns a new function that takes a name and returns the full greeting. So makeGreeter("Hello")("Edwin") returns "Hello, Edwin". Create two greeters — one for "Hello" and one for "Hey" — and test both.
 function makeGreeter(greeting){
   return function(name){
-    console.log(`${greeting} ${name}`)
+    return (`${greeting}, ${name}`)
   }
 }
 sayHello = makeGreeter("Hello")
@@ -527,41 +527,42 @@ console.log(sayHello("Edwin"))
 console.log(sayHey("Mady"))
 
 //2.Write a function makeCounter that returns an object with two methods:increment (adds 1) and getCount (returns current count). Both should share the same closed-over count variable. Test that calling increment multiple times actually changes what getCount returns.
- function makeCounter(){
+ function makeCounterForExercise(){
   let count = 0
-  return function (){
-    count++
-    return count
+  return {
+    increment(){count ++},
+    getCount(){return count}
   }
  }
- const testCounter = makeCounter()
- console.log(testCounter())
- console.log(testCounter())
-console.log(testCounter())
+ const testCounter = makeCounterForExercise()
+ testCounter.increment()
+ testCounter.increment()
+ testCounter.increment()
+ console.log(`The count is: ${testCounter.getCount()}`)
+
 
   ///Part B — callbacks
 //3.Write a function applyToAll that takes an array and a callback, and returns a new array with the callback applied to each item. Test it with numbers and a doubling function. Do NOT use the built-in .map()— write the loop yourself inside applyToAll.
 const numbersToDouble = [1,2,3,4,5,6,7]
 function applyToAll(numbersToDouble, callback){
   const newDouble = numbersToDouble.map(callback)
-}//honestly i'm unsure if i'm doing the right thing even 
+}//honestly i'm unsure if i'm doing the right thing even after you give me hints
 
 
 //4.Write a function runLater that takes a message and a delay in milliseconds, and logs the message after that delay using setTimeout. Call it twice with different messages and different delays. Notice the order they print.
-function runLater(){
+function runLater(message, delay){
   setTimeout(()=> {
-    console.log("### For the exercise:this prints after a 5 seconds")
-  }, 5000)
-  setTimeout(() => {
-    console.log("### For the exercise:this prints after 6 seconds")
-  }, 6000)
+    console.log(message)
+  }, delay)
 }
+const runLaterFiveSeconds = runLater("This message prints after 5 seconds", 5000)
+const runLaterSixSeconds = runLater("This message prints after 6 seconds", 6000)
+console.log(runLaterFiveSeconds)
+console.log(runLaterSixSeconds) // i don't know whats happening herev i'm getting undefined
 
-const runLaterPrint = runLater()
-console.log(runLaterPrint)
 ///Part C — combine. //Reminder to myself a callback is a function inside a fuction 
 //5.Write a function filterAndTransform that takes an array, a filter callback, and a transform callback. It should first filter the array, then map the result. Test it on an array of numbers: filter for numbers over 5, then double each one.
-const numArray = [1, 3, 7, 2, 9, 4, 6]
+const numArray = [1, 3, 7, 2, 9, 4, 6] //i'm really confused in this one as well even with the corrections you gave me
 function filterAndTransform (numArray, filterCallback, transformCallback){
 function filterCallback(){
   fillteredNumArray = numArray.filter(numArray => numArray > 4)
