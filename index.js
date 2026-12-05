@@ -520,8 +520,8 @@ function makeGreeter(greeting){
     return (`${greeting}, ${name}`)
   }
 }
-sayHello = makeGreeter("Hello")
-sayHey = makeGreeter("Hey")
+const sayHello = makeGreeter("Hello")
+const sayHey = makeGreeter("Hey")
 
 console.log(sayHello("Edwin"))
 console.log(sayHey("Mady"))
@@ -543,11 +543,14 @@ console.log(sayHey("Mady"))
 
   ///Part B — callbacks
 //3.Write a function applyToAll that takes an array and a callback, and returns a new array with the callback applied to each item. Test it with numbers and a doubling function. Do NOT use the built-in .map()— write the loop yourself inside applyToAll.
-const numbersToDouble = [1,2,3,4,5,6,7]
-function applyToAll(numbersToDouble, callback){
-  const newDouble = numbersToDouble.map(callback)
-}//honestly i'm unsure if i'm doing the right thing even after you give me hints
-
+function applyToAll(array, callback){
+  const result =[]
+  for (item of array){
+    result.push(callback(item))
+  }
+  return result
+}
+console.log (applyToAll([1, 3, 7, 2, 9, 4, 6],item =>item * 2))
 
 //4.Write a function runLater that takes a message and a delay in milliseconds, and logs the message after that delay using setTimeout. Call it twice with different messages and different delays. Notice the order they print.
 function runLater(message, delay){
@@ -555,10 +558,9 @@ function runLater(message, delay){
     console.log(message)
   }, delay)
 }
-const runLaterFiveSeconds = runLater("This message prints after 5 seconds", 5000)
-const runLaterSixSeconds = runLater("This message prints after 6 seconds", 6000)
-console.log(runLaterFiveSeconds)
-console.log(runLaterSixSeconds) // i don't know whats happening herev i'm getting undefined
+runLater("This message prints after 5 seconds", 5000)
+runLater("This message prints after 6 seconds", 6000)
+
 
 ///Part C — combine. //Reminder to myself a callback is a function inside a fuction 
 //5.Write a function filterAndTransform that takes an array, a filter callback, and a transform callback. It should first filter the array, then map the result. Test it on an array of numbers: filter for numbers over 5, then double each one.
