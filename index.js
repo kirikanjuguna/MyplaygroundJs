@@ -564,23 +564,12 @@ runLater("This message prints after 6 seconds", 6000)
 
 ///Part C — combine. //Reminder to myself a callback is a function inside a fuction 
 //5.Write a function filterAndTransform that takes an array, a filter callback, and a transform callback. It should first filter the array, then map the result. Test it on an array of numbers: filter for numbers over 5, then double each one.
-const numArray = [1, 3, 7, 2, 9, 4, 6] //i'm really confused in this one as well even with the corrections you gave me
-function filterAndTransform (numArray, filterCallback, transformCallback){
-function filterCallback(){
-  fillteredNumArray = numArray.filter(numArray => numArray > 4)
+function filterAndTransform (array, filterCallback, transformCallback){
+  const filtered = array.filter(filterCallback)
+  const transformed = filtered.map(transformCallback)
+  return transformed
 }
-const filteredArray = filterCallback()
-console.log(filteredArray)
-
-function transformCallback(){
-  mappedFillteredNumArray = filteredArray.map(filteredArray => filteredArray * 2)
-}
-const mappedArray = transformCallback()
-console.log(mappedArray)
-}
-
-const newNumArray = filterAndTransform()
-console.log(newNumArray)
+console.log(filterAndTransform([1, 3, 7, 2, 9, 4, 6], (x => x > 4) ,(x=>x*2)))
   /////**Task 2 is the most important. If increment and getCount truly share the same count, you've understood closures. If they don't, re-read the makeCounter example above.
 
 ////Bonus — closure with memory
@@ -590,6 +579,8 @@ const exerciseDouble = makeMultiplier(2)
 const exerciseTriple = makeMultiplier(3)
 const exerciseTimes10 = makeMultiplier(10)
 console.log(exerciseTimes10(2))
+
+
 console.log("######## End of day 5 Exercise ###########")
 
 function Bouncer(guestAge, guestName) {
@@ -738,3 +729,4 @@ function createCart(name){
 }
 const edwinsCart = createCart("Edwin")
 edwinsCart(20)
+
