@@ -729,4 +729,4 @@ function createCart(name){
 }
 const edwinsCart = createCart("Edwin")
 edwinsCart(20)
-
+/////Day 6: Async JavaScript///
